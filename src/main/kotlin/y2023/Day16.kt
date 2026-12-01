@@ -53,7 +53,9 @@ object Day16 {
       override fun hashCode(): Int = Objects.hash(x, y, orientation)
     }
 
-    tailrec fun findLitSpaces(
+    fun countLitSpaces(unseen: ArrayDeque<Pos> = ArrayDeque(listOf(Pos(0, 0, Orientation.RIGHT)))): Int = findLitSpaces(unseen).size
+
+    private tailrec fun findLitSpaces(
       unseen: ArrayDeque<Pos> = ArrayDeque(listOf(Pos(0, 0, Orientation.RIGHT))),
       seen: MutableSet<Pos> = mutableSetOf(),
     ): Set<Pos> {
@@ -65,7 +67,9 @@ object Day16 {
       return findLitSpaces(unseen, seen)
     }
 
-    fun findEdges(): Set<Pos> {
+    fun findMaxEdges(): Int = findEdges().maxOf { countLitSpaces(ArrayDeque(listOf(it))) }
+
+    private fun findEdges(): Set<Pos> {
       val verticals =
         grid.indices.flatMap { y -> setOf(Pos(0, y, Orientation.RIGHT), Pos(grid[y].size - 1, y, Orientation.LEFT)) }
       val horizontals =
@@ -74,10 +78,7 @@ object Day16 {
     }
   }
 
-  fun partOne(lines: List<String>): Int = Contraption(lines).findLitSpaces().size
+  fun partOne(lines: List<String>): Int = Contraption(lines).countLitSpaces()
 
-  fun partTwo(lines: List<String>): Int {
-    val contraption = Contraption(lines)
-    return contraption.findEdges().maxOf { contraption.findLitSpaces(ArrayDeque(listOf(it))).size }
-  }
+  fun partTwo(lines: List<String>): Int = Contraption(lines).findMaxEdges()
 }

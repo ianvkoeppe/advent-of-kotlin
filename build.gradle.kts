@@ -5,15 +5,14 @@ plugins {
 }
 
 group = "ianvkoeppe"
-
 version = "1.0.0"
 
-kotlin { jvmToolchain(23) }
+kotlin { jvmToolchain(25) }
 
 repositories { mavenCentral() }
 
 dependencies {
-  implementation(kotlin("stdlib-jdk8"))
+  implementation(kotlin("stdlib"))
   implementation("com.github.ajalt.clikt:clikt:+")
   implementation("com.google.code.gson:gson:+")
   implementation("com.squareup.okhttp3:okhttp:+")

@@ -14,7 +14,7 @@ object Day5 {
       (1..move.amount)
         .map { stacks.getValue(move.from).removeLast() }
         .reversed()
-        .map { stacks.getValue(move.to).addLast(it) }
+        .forEach { stacks.getValue(move.to).addLast(it) }
     }
   }
 
