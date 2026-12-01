@@ -38,7 +38,7 @@ object Day24 {
               blizzards.map { blizzard ->
                 if (blizzard in movements) blizzard(position, blizzard) to blizzard else position to blizzard
               }
-            }
+            },
           ),
         minutes = minutes + 1,
       )
@@ -65,7 +65,7 @@ object Day24 {
 
   private fun parse(lines: List<String>): Valley {
     return Valley(
-      groupByPosition(lines.flatMapIndexed { y, row -> row.mapIndexed { x, blizzard -> Position(x, y) to blizzard } })
+      groupByPosition(lines.flatMapIndexed { y, row -> row.mapIndexed { x, blizzard -> Position(x, y) to blizzard } }),
     )
   }
 

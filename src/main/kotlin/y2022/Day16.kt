@@ -19,23 +19,22 @@ object Day16 {
       findNextValves().maxOfOrNull { next -> moveToAndOpen(next).underPressureDoDoDoDo() } ?: released
 
     private fun findNextValves(): List<List<Movement>> {
-      val options =
-        positions.map { position ->
-          val valve = tunnels.getValue(position.valve)
-          valve.tunnels
-            .filterNot { opened.contains(it.key) }
-            .filter { (name, timeToMoveToAndOpen) ->
-              tunnels.getValue(name).flowRate > 0 && position.timeToErupt - timeToMoveToAndOpen > 0
-            }
-            .map { (name, timeToMoveToAndOpen) ->
-              Movement(
-                position,
-                name,
-                timeToMoveToAndOpen,
-                (position.timeToErupt - timeToMoveToAndOpen) * tunnels.getValue(name).flowRate,
-              )
-            }
-        }
+      val options = positions.map { position ->
+        val valve = tunnels.getValue(position.valve)
+        valve.tunnels
+          .filterNot { opened.contains(it.key) }
+          .filter { (name, timeToMoveToAndOpen) ->
+            tunnels.getValue(name).flowRate > 0 && position.timeToErupt - timeToMoveToAndOpen > 0
+          }
+          .map { (name, timeToMoveToAndOpen) ->
+            Movement(
+              position,
+              name,
+              timeToMoveToAndOpen,
+              (position.timeToErupt - timeToMoveToAndOpen) * tunnels.getValue(name).flowRate,
+            )
+          }
+      }
       return findCartesianProductOfMoves(options)
     }
 
@@ -78,13 +77,13 @@ object Day16 {
     return findShortestPaths(
       lines
         .map { line -> input.find(line)!!.groupValues }
-        .associate { (_, id, rate, valves) -> (id to Valve(id, rate.toInt(), valves.split(", ").associateWith { 2 })) }
+        .associate { (_, id, rate, valves) -> (id to Valve(id, rate.toInt(), valves.split(", ").associateWith { 2 })) },
     )
   }
 
   private fun findShortestPaths(valves: Map<String, Valve>): Volcano {
     return Volcano(
-      valves.mapValues { (_, valve) -> valve.copy(tunnels = findShortestPath(valves, valve.tunnels.keys.toList())) }
+      valves.mapValues { (_, valve) -> valve.copy(tunnels = findShortestPath(valves, valve.tunnels.keys.toList())) },
     )
   }
 

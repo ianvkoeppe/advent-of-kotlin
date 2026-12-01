@@ -31,7 +31,8 @@ object Day19 {
 
     private fun mineResources(turns: Int = 1): Blueprint =
       copy(
-        resources = robots.map { (robot, count) -> robot to resources.getOrDefault(robot, 0) + (turns * count) }.toMap()
+        resources =
+          robots.map { (robot, count) -> robot to resources.getOrDefault(robot, 0) + (turns * count) }.toMap(),
       )
 
     private fun findTimeToBuildRobots(): Map<Resource, Int> =
@@ -90,7 +91,7 @@ object Day19 {
               .associate { (type, amount) -> Resource.valueOf(type.uppercase()) to amount.toInt() }
           Resource.valueOf(robotType.uppercase()) to costs
         }
-        .toMap()
+        .toMap(),
     )
   }
 }

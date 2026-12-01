@@ -65,8 +65,9 @@ object Day15 {
       return ranges.drop(1).fold(listOf(ranges.first())) { merged, range -> merged.flatMap { it.merge(range) } }
     }
 
-    private fun countOverlappingBeacons(ranges: List<Pair<Int, Int>>, y: Int): Int =
-      ranges.count { range -> signals.any { it.overlapsWithBeacon(range, y) } }
+    private fun countOverlappingBeacons(ranges: List<Pair<Int, Int>>, y: Int): Int = ranges.count { range ->
+      signals.any { it.overlapsWithBeacon(range, y) }
+    }
   }
 
   fun partOne(lines: List<String>, y: Int): Int = parse(lines).countRangeOfSignalsAt(y)
@@ -81,7 +82,7 @@ object Day15 {
           val sensor = parseCoordinates(sensorLine.removePrefix("Sensor at "))
           val beacon = parseCoordinates(beaconLine.removePrefix("closest beacon is at "))
           IdentifiedSignal(sensor, beacon)
-        }
+        },
     )
   }
 

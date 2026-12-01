@@ -53,7 +53,8 @@ object Day16 {
       override fun hashCode(): Int = Objects.hash(x, y, orientation)
     }
 
-    fun countLitSpaces(unseen: ArrayDeque<Pos> = ArrayDeque(listOf(Pos(0, 0, Orientation.RIGHT)))): Int = findLitSpaces(unseen).size
+    fun countLitSpaces(unseen: ArrayDeque<Pos> = ArrayDeque(listOf(Pos(0, 0, Orientation.RIGHT)))): Int =
+      findLitSpaces(unseen).size
 
     private tailrec fun findLitSpaces(
       unseen: ArrayDeque<Pos> = ArrayDeque(listOf(Pos(0, 0, Orientation.RIGHT))),

@@ -43,12 +43,12 @@ class Day18Tests {
       .isEqualTo("[[6,[5,[7,0]]],3]")
     assertThat(
         Day18.nest(Day18.explodeAndSplit(Day18.flatten(Day18.parse("[[3,[2,[1,[7,3]]]],[6,[5,[4,[3,2]]]]]"))))
-          .toString()
+          .toString(),
       )
       .isEqualTo("[[3,[2,[8,0]]],[9,[5,[7,0]]]]")
     assertThat(
         Day18.nest(Day18.explodeAndSplit(Day18.flatten(Day18.parse("[[[[[4,3],4],4],[7,[[8,4],9]]],[1,1]]"))))
-          .toString()
+          .toString(),
       )
       .isEqualTo("[[[[0,7],4],[[7,8],[6,0]]],[8,1]]")
   }

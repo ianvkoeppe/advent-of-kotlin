@@ -49,19 +49,18 @@ object Day22 {
   }
 
   private fun turn(current: List<Area3D>, i: Instruction): List<Area3D> {
-    val sliced =
-      current.flatMap { area ->
-        val (onX, onY, onZ) = intersections(area, i.area)
-        if (!onX.isEmpty() && !onY.isEmpty() && !onZ.isEmpty()) {
-          val xSlices = slice(area.x, onX).map { range -> Area3D(range, area.y, area.z) }
-          val remainingAreaForY = Area3D(onX.first..onX.last, area.y, area.z)
-          val ySlices = slice(area.y, onY).map { range -> Area3D(remainingAreaForY.x, range, remainingAreaForY.z) }
-          val remainingAreaForZ = Area3D(onX.first..onX.last, onY.first..onY.last, area.z)
-          val zSlices = slice(area.z, onZ).map { range -> Area3D(remainingAreaForZ.x, remainingAreaForZ.y, range) }
+    val sliced = current.flatMap { area ->
+      val (onX, onY, onZ) = intersections(area, i.area)
+      if (!onX.isEmpty() && !onY.isEmpty() && !onZ.isEmpty()) {
+        val xSlices = slice(area.x, onX).map { range -> Area3D(range, area.y, area.z) }
+        val remainingAreaForY = Area3D(onX.first..onX.last, area.y, area.z)
+        val ySlices = slice(area.y, onY).map { range -> Area3D(remainingAreaForY.x, range, remainingAreaForY.z) }
+        val remainingAreaForZ = Area3D(onX.first..onX.last, onY.first..onY.last, area.z)
+        val zSlices = slice(area.z, onZ).map { range -> Area3D(remainingAreaForZ.x, remainingAreaForZ.y, range) }
 
-          xSlices + ySlices + zSlices
-        } else listOf(area)
-      }
+        xSlices + ySlices + zSlices
+      } else listOf(area)
+    }
     return sliced + if (i.cmd == "on") listOf(i.area) else emptyList()
   }
 

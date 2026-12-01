@@ -26,21 +26,19 @@ object Day18 {
   }
 
   fun partOne(lines: List<String>): Long {
-    val instructions =
-      lines.map { line ->
-        val (direction, amount, _) = line.split(" ")
-        Instruction(direction.first(), amount.toInt())
-      }
+    val instructions = lines.map { line ->
+      val (direction, amount, _) = line.split(" ")
+      Instruction(direction.first(), amount.toInt())
+    }
     return countDugSquares(generateLines(instructions))
   }
 
   fun partTwo(lines: List<String>): Long {
-    val instructions =
-      lines.map { line ->
-        val (_, _, color) = line.split(" ")
-        val hex = color.substringAfter("(#").substringBefore(")")
-        Instruction(hex.last(), hex.take(5).toInt(16))
-      }
+    val instructions = lines.map { line ->
+      val (_, _, color) = line.split(" ")
+      val hex = color.substringAfter("(#").substringBefore(")")
+      Instruction(hex.last(), hex.take(5).toInt(16))
+    }
     return countDugSquares(generateLines(instructions))
   }
 
@@ -76,10 +74,9 @@ object Day18 {
       vertical
         .zipWithNext()
         .fold(0L to false) { (count, inside), (line, next) ->
-          val hasSegmentBetween =
-            horizontal.any {
-              (it.contains(line.start) || it.contains(line.end)) && (it.contains(next.start) || it.contains(next.end))
-            }
+          val hasSegmentBetween = horizontal.any {
+            (it.contains(line.start) || it.contains(line.end)) && (it.contains(next.start) || it.contains(next.end))
+          }
           val isJoint = (line.minY() == next.maxY() || line.maxY() == next.minY()) && hasSegmentBetween
           val isEdge = (line.minY() == next.minY() || line.maxY() == next.maxY()) && hasSegmentBetween
 

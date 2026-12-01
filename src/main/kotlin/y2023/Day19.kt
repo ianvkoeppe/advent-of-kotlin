@@ -41,12 +41,11 @@ object Day19 {
   }
 
   private data class AcceptableConfiguration(
-    val categories: Map<String, LongRange> = listOf("x", "m", "a", "s").associateWith { Rule.maxRange }
+    val categories: Map<String, LongRange> = listOf("x", "m", "a", "s").associateWith { Rule.maxRange },
   ) {
-    fun isAcceptable(part: Part): Boolean =
-      categories.all { (category, range) ->
-        part.categories.getValue(category) >= range.first && part.categories.getValue(category) <= range.last
-      }
+    fun isAcceptable(part: Part): Boolean = categories.all { (category, range) ->
+      part.categories.getValue(category) >= range.first && part.categories.getValue(category) <= range.last
+    }
 
     fun maxPossibleValues(): Long = categories.values.map(LongRange::count).map(Int::toLong).reduce(Long::times)
   }

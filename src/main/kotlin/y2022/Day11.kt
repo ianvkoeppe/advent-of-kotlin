@@ -24,14 +24,12 @@ object Day11 {
         current.items
           .map { item -> current.operate(item, stressManagementTechnique) }
           .groupBy { item -> current.findMonkeyToPassTo(item) }
-      val monkeys =
-        monkeys.map { monkey ->
-          monkey.copy(
-            items =
-              if (monkey.number == current.number) listOf() else monkey.items + (toPass[monkey.number] ?: listOf()),
-            inspections = monkey.inspections + if (monkey.number == current.number) current.items.size else 0,
-          )
-        }
+      val monkeys = monkeys.map { monkey ->
+        monkey.copy(
+          items = if (monkey.number == current.number) listOf() else monkey.items + (toPass[monkey.number] ?: listOf()),
+          inspections = monkey.inspections + if (monkey.number == current.number) current.items.size else 0,
+        )
+      }
       return Troop(monkeys)
     }
 

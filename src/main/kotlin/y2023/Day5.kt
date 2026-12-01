@@ -32,20 +32,19 @@ object Day5 {
   private fun parse(lines: List<String>, seeder: (List<Long>) -> List<Item>): Almanac {
     val items = mapOf("seed" to seeder(lines.first().substringAfter("seeds: ").split(" ").map(String::toLong)).toSet())
     val categories = lines.drop(2).joinToString("\n").split("\n\n")
-    val rules =
-      categories.associate { category ->
-        val (sourceCategory, _, destinationCategory) = category.substringBefore(" map:").split("-")
-        val rules =
-          category
-            .split("\n")
-            .drop(1)
-            .map {
-              val (destinationStart, sourceStart, length) = it.split(" ").map(String::toLong)
-              Rule(sourceStart, destinationStart, length)
-            }
-            .toSet()
-        sourceCategory to (destinationCategory to rules)
-      }
+    val rules = categories.associate { category ->
+      val (sourceCategory, _, destinationCategory) = category.substringBefore(" map:").split("-")
+      val rules =
+        category
+          .split("\n")
+          .drop(1)
+          .map {
+            val (destinationStart, sourceStart, length) = it.split(" ").map(String::toLong)
+            Rule(sourceStart, destinationStart, length)
+          }
+          .toSet()
+      sourceCategory to (destinationCategory to rules)
+    }
     return Almanac(items, rules)
   }
 
@@ -59,8 +58,9 @@ object Day5 {
         .map { (category, items) ->
           val (destinationCategory, rules) = almanac.rules.getValue(category)
 
-          val splits =
-            items.flatMap { value -> rules.fold(setOf(value)) { splits, rule -> splits.flatMap(rule::split).toSet() } }
+          val splits = items.flatMap { value ->
+            rules.fold(setOf(value)) { splits, rule -> splits.flatMap(rule::split).toSet() }
+          }
           val converted = splits.map { seed -> rules.firstNotNullOfOrNull { it.applyOrNull(seed) } ?: seed }.toSet()
           destinationCategory to converted
         }

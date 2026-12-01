@@ -35,10 +35,9 @@ object Day11 {
   ): List<List<Int>> {
     if (toCharge.isEmpty()) return octopodes.map { row -> row.map { if (it >= 10) 0 else it } }
 
-    val charged =
-      octopodes.mapIndexed { x, row ->
-        row.mapIndexed { y, octopus -> min(octopus + toCharge.getOrDefault(x to y, 0), 10) }
-      }
+    val charged = octopodes.mapIndexed { x, row ->
+      row.mapIndexed { y, octopus -> min(octopus + toCharge.getOrDefault(x to y, 0), 10) }
+    }
     val nextToCharge =
       toCharge.keys
         .filter { (x, y) -> charged[x][y] == 10 }

@@ -10,10 +10,9 @@ object Day23 {
     private val intersections: Set<Pos> =
       grid.indices.flatMap { y -> grid[y].indices.map { x -> Pos(x, y) } }.filter(Pos::isIntersection).toSet() +
         setOf(start, end)
-    private val routes: Map<Pos, List<Route>> =
-      intersections.associateWith { intersection ->
-        intersection.validNeighbors().mapNotNull { createRoute(it, setOf(intersection)) }
-      }
+    private val routes: Map<Pos, List<Route>> = intersections.associateWith { intersection ->
+      intersection.validNeighbors().mapNotNull { createRoute(it, setOf(intersection)) }
+    }
 
     private inner class Pos(val x: Int, val y: Int) {
       fun isIntersection(): Boolean =

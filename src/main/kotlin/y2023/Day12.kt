@@ -11,13 +11,12 @@ object Day12 {
 
   fun partTwo(lines: List<String>): Long = parse(lines, 5).sumOf(::countArrangements)
 
-  private fun parse(lines: List<String>, unfold: Int = 1): List<ConditionRecord> =
-    lines.map { line ->
-      val (springs, contiguousLayout) = line.split(" ")
-      val unfoldedSprings = List(unfold) { springs }.joinToString("?")
-      val unfoldedLayout = List(unfold) { contiguousLayout }.joinToString(",").split(",").map(String::toInt)
-      ConditionRecord(unfoldedSprings, unfoldedLayout)
-    }
+  private fun parse(lines: List<String>, unfold: Int = 1): List<ConditionRecord> = lines.map { line ->
+    val (springs, contiguousLayout) = line.split(" ")
+    val unfoldedSprings = List(unfold) { springs }.joinToString("?")
+    val unfoldedLayout = List(unfold) { contiguousLayout }.joinToString(",").split(",").map(String::toInt)
+    ConditionRecord(unfoldedSprings, unfoldedLayout)
+  }
 
   private val cache: MutableMap<ConditionRecord, Long> = mutableMapOf()
 

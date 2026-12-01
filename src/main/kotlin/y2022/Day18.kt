@@ -34,8 +34,9 @@ object Day18 {
 
     private fun countInteriorSides(): Int = countOverlappingSides(findPartitionedAirPockets().interior)
 
-    private fun countOverlappingSides(others: Set<Cube> = cubes): Int =
-      cubes.sumOf { cube -> others.count { other -> cube.manhattanDistance(other) == 1 } }
+    private fun countOverlappingSides(others: Set<Cube> = cubes): Int = cubes.sumOf { cube ->
+      others.count { other -> cube.manhattanDistance(other) == 1 }
+    }
 
     private fun findPartitionedAirPockets(): PartitionedAirPockets {
       val external = findAccessibleAirPockets(findAllEdgeExternalAirPockets())

@@ -32,13 +32,12 @@ object Day23 {
       }
     }
 
-    private fun findProposedMoves(directionPriority: Int): Map<Point, Point> =
-      elves.associateWith { elf ->
-        when {
-          findAdjacentSquares(surroundingSquares, elf).none { elves.contains(it) } -> elf
-          else -> findProposedMove(elf, directionPriority) ?: elf
-        }
+    private fun findProposedMoves(directionPriority: Int): Map<Point, Point> = elves.associateWith { elf ->
+      when {
+        findAdjacentSquares(surroundingSquares, elf).none { elves.contains(it) } -> elf
+        else -> findProposedMove(elf, directionPriority) ?: elf
       }
+    }
 
     private fun findProposedMove(elf: Point, directionPriority: Int): Point? {
       return directions.indices
@@ -57,7 +56,9 @@ object Day23 {
     private fun findYRange(): IntRange = elves.minOf { it.y }..elves.maxOf { it.y }
 
     private fun findAdjacentSquares(directions: List<Pair<Int, Int>>, point: Point): List<Point> =
-      directions.map { (adjX, adjY) -> Point(point.x + adjX, point.y + adjY) }
+      directions.map { (adjX, adjY) ->
+        Point(point.x + adjX, point.y + adjY)
+      }
   }
 
   fun partOne(lines: List<String>): Int = parse(lines).optimizePlanting(10).findEmptyGroundWithinElves()
@@ -68,7 +69,7 @@ object Day23 {
     return Crater(
       lines.indices
         .flatMap { y -> lines[y].indices.filter { x -> lines[y][x] == '#' }.map { x -> Point(x, y) } }
-        .toSet()
+        .toSet(),
     )
   }
 }

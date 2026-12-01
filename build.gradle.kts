@@ -5,6 +5,7 @@ plugins {
 }
 
 group = "ianvkoeppe"
+
 version = "1.0.0"
 
 kotlin { jvmToolchain(25) }

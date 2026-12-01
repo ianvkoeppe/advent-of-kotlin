@@ -42,20 +42,21 @@ object Day22 {
   private class TowerOfBricks(private val bricks: List<Brick>) {
     companion object {
       fun parse(lines: List<String>): TowerOfBricks {
-        val bricks =
-          lines.map { line ->
-            val (start, end) = line.split("~").map { it.split(",").map(String::toInt) }
-            Brick(Coordinate(start[0], start[1], start[2]), Coordinate(end[0], end[1], end[2]))
-          }
+        val bricks = lines.map { line ->
+          val (start, end) = line.split("~").map { it.split(",").map(String::toInt) }
+          Brick(Coordinate(start[0], start[1], start[2]), Coordinate(end[0], end[1], end[2]))
+        }
         return TowerOfBricks(bricks).letSettle()
       }
     }
 
     private val bricksByCoordinates = bricks.flatMap { brick -> brick.coordinates().map { c -> c to brick } }.toMap()
-    private val bricksToThoseItSupports =
-      bricks.associateWith { brick -> brick.adjacentCoordinatesAbove().mapNotNull { bricksByCoordinates[it] }.toSet() }
-    private val brickToThoseItIsSupportedBy =
-      bricks.associateWith { brick -> brick.adjacentCoordinatesBelow().mapNotNull { bricksByCoordinates[it] }.toSet() }
+    private val bricksToThoseItSupports = bricks.associateWith { brick ->
+      brick.adjacentCoordinatesAbove().mapNotNull { bricksByCoordinates[it] }.toSet()
+    }
+    private val brickToThoseItIsSupportedBy = bricks.associateWith { brick ->
+      brick.adjacentCoordinatesBelow().mapNotNull { bricksByCoordinates[it] }.toSet()
+    }
 
     private fun letSettle(): TowerOfBricks {
       val mins = mutableMapOf<Pair<Int, Int>, Int>()

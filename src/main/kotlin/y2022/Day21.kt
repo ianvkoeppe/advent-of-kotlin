@@ -56,7 +56,7 @@ object Day21 {
                 resolveExpressions(monkey.operation!!.lhs.id!!),
                 monkey.operation.op,
                 resolveExpressions(monkey.operation.rhs.id!!),
-              )
+              ),
           )
       }
     }

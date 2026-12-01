@@ -7,8 +7,9 @@ object Day1 {
 
   fun partOne(lines: List<String>): Int = lines.sumOf(::parseCalibrationValue)
 
-  fun partTwo(lines: List<String>): Int =
-    lines.sumOf { line -> parseCalibrationValue(line, numericDigits + speltDigits) }
+  fun partTwo(lines: List<String>): Int = lines.sumOf { line ->
+    parseCalibrationValue(line, numericDigits + speltDigits)
+  }
 
   private fun parseCalibrationValue(line: String, allowableDigits: Map<String, Int> = numericDigits): Int {
     val first = allowableDigits.keys.filter(line::contains).minBy(line::indexOf)
