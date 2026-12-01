@@ -1,6 +1,7 @@
 package scaffold
 
 import com.github.ajalt.clikt.core.CliktCommand
+import com.github.ajalt.clikt.core.main
 import com.github.ajalt.clikt.parameters.options.*
 import com.github.ajalt.clikt.parameters.types.int
 import io.Filer
@@ -63,3 +64,5 @@ class Scaffolder : CliktCommand() {
     Filer.writeStringCreatingDirectories(Path.of("src/test/resources/$year/$day/example.txt"), "")
   }
 }
+
+fun main(args: Array<String>) = Scaffolder().main(args)
